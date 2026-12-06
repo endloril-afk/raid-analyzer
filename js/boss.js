@@ -183,6 +183,8 @@ function raidLabelsPanes(r, b, v) {
     muted("Méthode : pour chaque mécanique, on compare les dégâts subis par chaque joueur à la moyenne du raid. Un joueur est signalé quand il prend nettement plus que les autres, sur plusieurs pulls."),
     mechCards(r)];
   if (r.special && r.special.intermission && INTERMISSION_BOSSES.includes(r.encounter)) { labels.push("Intermission"); panes.push(intermission(r.special)); }
+  /* The Twin Fangs : analyse ciblée en premier onglet */
+  if (b && b.deep && b.deep.twinfangs) { labels.unshift("Analyse Twin Fangs"); panes.unshift(twinFangsView(b.deep.twinfangs, v && v.key !== "all" && /^p\d+$/.test(v.key) ? +v.key.slice(1) : null)); }
   if (b && b.deep && b.deep.vashnik) { labels.push("Analyse Vashnik"); panes.push(vashnikView(b.deep.vashnik, v && v.key !== "all" && /^p\d+$/.test(v.key) ? +v.key.slice(1) : null)); }
   if (b && b.deep && b.deep.nymrissa) { labels.push("Analyse Nymrissa"); panes.push(nymrissaView(b.deep.nymrissa, v && v.key !== "all" && /^p\d+$/.test(v.key) ? +v.key.slice(1) : null)); }
   if (b && b.deep && b.deep.sszorak) { labels.push("Analyse Sszorak"); panes.push(sszorakView(b.deep.sszorak, v && v.key !== "all" && /^p\d+$/.test(v.key) ? +v.key.slice(1) : null)); }
@@ -1160,4 +1162,65 @@ function errorsView(b, v) {
   return card(`Erreurs du fight (${tot})`, muted("Uniquement ce qui ne va pas, pull par pull, dans l'ordre du combat : cause du wipe, morts, mécaniques ratées (joueurs signalés), et erreurs des analyses détaillées du boss. Les morts excusées et ce qui arrive après l'appel du wipe ne sont pas comptés. Le détail complet (cas corrects compris) reste dans les autres onglets.") +
       rows.map(block).join("")) +
     (P.length && sel.length > 1 ? card("Qui revient le plus souvent", table([{ l: "Joueur" }, { l: "Erreurs", num: 1 }, { l: "Détail" }], P.map(o => [o.n, o.k, [...o.cats].map(([c, k]) => `${esc(c)} ×${k}`).join(", ")]))) : "");
+}
+
+/* ---------- Analyse ciblée de The Twin Fangs (boss.deep.twinfangs) : kicks des Broodlings, boules, vagues, soaks, adds ---------- */
+const tfOrd = k => k === 1 ? "1er" : `${k}e`;
+function twinFangsView(tf, pull) {
+  const P = x => pull == null || x.pull === pull, pc = pull == null, pcol = pc ? [{ l: "Pull", num: 1 }] : [], pv = x => pc ? [x.pull] : [];
+  const pn = n => { const c = (tf.spawn.players.find(p => p.player === n) || tf.kickers.find(k => k.player === n) || {}).class; return { h: pl(n, c), v: n }; };
+  const per = (o, k) => pc ? o[k] : ((o.byPull || {})[pull] || {})[k] ?? 0;
+  const SYM_IC = { "Crâne": "☠", "Carré": "■", "Lune": "☾", "Cercle": "●", "Losange": "◆" };
+  const sym = s => s ? `<b>${SYM_IC[s] || ""} ${esc(s)}</b>` : '<span class="muted">?</span>';
+  /* 1. adds dont le kick a raté */
+  const F = tf.fails.filter(P);
+  const fails = card("1. Kicks ratés (Visceral Burst passé)", muted("Un add = un Broodling of Ithraz. Son Visceral Burst qui passe = kick raté. Rang = ordre d'apparition des adds près de ce symbole, dans la vague. Position de l'add : son premier coup reçu ; s'il a été kické sans être touché, le symbole est déduit du kickeur.") +
+    (F.length ? table([...pcol, { l: "Vague", num: 1 }, { l: "Temps", num: 1 }, { l: "Add" }, { l: "Assigné (plan)" }, { l: "Kické ensuite par" }],
+      F.map(x => [...pv(x), x.wave, { h: mmss(x.t_s) + (x.after_cut ? ' <small class="muted">après la coupure</small>' : ""), v: x.t_s },
+        { h: `<span class="bad">${esc(x.text)}</span>`, v: `${x.symbol}${x.rank}` }, x.assigned ? { h: esc(x.assigned) + (x.assigned_dead ? ' <small class="muted">(mort)</small>' : ""), v: x.assigned } : "—", x.kicked_by || "—"]))
+      : `<p class="good">Aucun Visceral Burst passé${pc ? " sur la soirée" : " sur ce pull"}.</p>`));
+  /* 2. plan et kicks par joueur */
+  const plan = Object.entries(tf.plan || {}).map(([s, p]) => `<li>${sym(s)} : ${p.order.map((n, i) => `${i + 1}. ${esc(n)}`).join(" · ")}${p.backup.length ? ` <span class="muted">(BU : ${p.backup.map(esc).join(", ")})</span>` : ""}</li>`).join("");
+  const K = tf.kickers.filter(k => per(k, "assigned") || (pc && k.extra));
+  const A = tf.adds.filter(P).filter(a => !a.after_cut && a.assigned && (a.failed || a.kicked_by !== a.assigned) && !a.assigned_dead);
+  const kicks = card("2. Kicks par joueur (plan de kicks)", `<p class="small"><b>Plan :</b> ${esc(tf.plan_source)}</p><ul class="small">${plan}</ul>` +
+    muted("Pour donner le plan du raid, demande à Claude : « plan des kicks Twin Fangs : Carré : X, Y ; Lune : … » (une ligne par symbole, dans l'ordre des kicks, « (BU) » pour un remplaçant). Il est gardé pour les analyses suivantes.") +
+    (K.length ? table([{ l: "Joueur" }, { l: "Kicks assignés", num: 1 }, { l: "Faits", num: 1 }, { l: "Ratés", num: 1 }, { l: "dont lancer passé", num: 1 }, ...(pc ? [{ l: "Rattrapés par un autre", num: 1 }, { l: "Hors assignation", num: 1 }] : [])],
+      K.map(k => { const a = per(k, "assigned"), m = per(k, "missed"); return [pn(k.player), a, pc ? k.done : a - m, { h: m ? `<span class="bad">${m}</span>` : "0", v: m }, per(k, "went_off"), ...(pc ? [k.covered_by_other, k.extra] : [])]; })) : muted("Aucun kick assigné.")) +
+    (A.length ? `<h4>Kicks ratés par l'assigné</h4>` + table([...pcol, { l: "Vague", num: 1 }, { l: "Add" }, { l: "Assigné" }, { l: "Résultat" }],
+      A.map(a => [...pv(a), a.wave, { h: `${tfOrd(a.rank)} add près de ${sym(a.symbol)}`, v: `${a.symbol}${a.rank}` }, a.assigned, { h: a.failed ? '<span class="bad">lancer passé</span>' : `kické par ${esc(a.kicked_by || "?")}`, v: a.failed ? 1 : 0 }])) : ""));
+  /* 3. boules */
+  const Bl = tf.balls.filter(b => per(b, "soaks") || per(b, "impacts"));
+  const R = tf.ruptures.filter(P);
+  const balls = card("3. Boules de poison", muted("Ramassée = joueur qui marche sur la boule une fois posée (Caustic Globule sur un seul joueur) : c'est le soak normal. Impact = dégât de la boule à sa chute (Caustic Deluge) : fail. Le nombre de stacks de venin n'entre pas en compte (les vagues en donnent aussi).") +
+    (Bl.length ? table([{ l: "Joueur" }, { l: "Boules ramassées", num: 1 }, { l: "Prises à l'impact (fail)", num: 1 }], Bl.sort((a, b) => per(b, "impacts") - per(a, "impacts") || per(b, "soaks") - per(a, "soaks")).map(b => [pn(b.player), per(b, "soaks"), { h: per(b, "impacts") ? `<span class="bad">${per(b, "impacts")}</span>` : "0", v: per(b, "impacts") }])) : muted("Aucune boule prise.")) +
+    (R.length ? `<p class="small warn">Boules non ramassées (éclatées sur tout le raid) : ${R.map(r => pc ? `pull ${r.pull} : ${r.count}` : String(r.count)).join(" · ")}</p>` : ""));
+  /* 4. vagues */
+  const Wv = tf.waves.filter(w => pc ? w.ticks : (w.byPull || {})[pull]);
+  const waves = card("4. Vagues (Stir the Depths)", muted("Chaque tick de vague compté, même rapproché d'un autre (pas de regroupement).") +
+    (Wv.length ? table([{ l: "Joueur" }, { l: "Ticks", num: 1 }, ...(pc ? [{ l: "Par pull" }] : [])], Wv.map(w => [pn(w.player), pc ? w.ticks : w.byPull[pull], ...(pc ? [Object.entries(w.byPull).map(([p, n]) => `p${p} : ${n}`).join(", ")] : [])])) : `<p class="good">Aucun tick de vague pris.</p>`));
+  /* 5-6. soaks */
+  const Fe = tf.feasts.filter(P);
+  const soakRow = (x, k) => [...pv(x), x.n, { h: mmss(x.t_s) + (x.after_cut ? ' <small class="muted">après la coupure, non jugé</small>' : ""), v: x.t_s }, k === "big" ? x.big_soakers : x.small_soakers,
+    { h: x[`${k}_missing`].length ? `<span class="${x.after_cut ? "muted" : "bad"}">${x[`${k}_missing`].map(esc).join(", ")}</span>` : '<span class="good">personne</span>', v: x[`${k}_missing`].length }, ...(k === "small" ? [x.tainted_bursts || 0] : [])];
+  const FP = (tf.feast_players || []).filter(o => pc || o.pulls_big.includes(pull) || o.pulls_small.includes(pull));
+  const big = card("5. Grand soak (Ravenous Feast, grand cercle rouge)", muted("Joueurs vivants sans Feasted ni coup de Ravenous Feast dans les 8 s : grand soak oublié.") +
+    (Fe.length ? table([...pcol, { l: "Feast", num: 1 }, { l: "Temps", num: 1 }, { l: "Soakers", num: 1 }, { l: "Pas soaké" }], Fe.map(x => soakRow(x, "big"))) : muted("Aucun Ravenous Feast.")));
+  const small = card("6. Petit soak (Tainted Blood, après le grand soak)", muted("Joueurs vivants, tanks exclus, sans Tainted Blood dans les 12 s qui suivent Ravenous Feast : petit soak oublié. Tainted Burst = fontaine pas assez soakée, qui explose sur le raid.") +
+    (Fe.length ? table([...pcol, { l: "Feast", num: 1 }, { l: "Temps", num: 1 }, { l: "Soakers", num: 1 }, { l: "Pas soaké" }, { l: "Tainted Burst", num: 1 }], Fe.map(x => soakRow(x, "small"))) : muted("Aucun Ravenous Feast.")) +
+    (pc && FP.length ? `<h4>Soirée, par joueur</h4>` + table([{ l: "Joueur" }, { l: "Grand soak oublié", num: 1 }, { l: "Petit soak oublié", num: 1 }], FP.map(o => [pn(o.player), { h: o.big ? `${o.big} <small class="muted">(p${o.pulls_big.join(", p")})</small>` : "0", v: o.big }, { h: o.small ? `${o.small} <small class="muted">(p${o.pulls_small.join(", p")})</small>` : "0", v: o.small }])) : ""));
+  /* 7. dégâts sur les adds de la piscine */
+  const S = tf.spawn.players.map(p => ({ ...p, v: pc ? p.total : ((p.byPull || {})[pull] || {}).dmg, r: pc ? p.ref : ((p.byPull || {})[pull] || {}).ref })).filter(p => p.v);
+  S.sort((a, b) => b.v - a.v);
+  const spawn = card("7. Dégâts sur les adds de la piscine (Spawn of Vexhul)", muted(`Classement des dégâts faits sur les Spawn of Vexhul. ${tf.spawn.refs ? `Top : ${tf.spawn.refs} kill(s) du classement mondial (${esc(tf.spawn.ref_guilds.slice(0, 6).join(", "))}${tf.spawn.ref_guilds.length > 6 ? "…" : ""}), médiane des joueurs de la même spé (ou classe), dégâts tronqués à la durée de chaque pull.` : "Comparaison au top indisponible (kills du top non chargés)."}`) +
+    (S.length ? table([{ l: "#", num: 1 }, { l: "Joueur" }, { l: "Dégâts sur les adds", num: 1 }, { l: "Top même spé", num: 1 }, { l: "% du top", num: 1 }],
+      S.map((p, i) => { const pct = p.r ? Math.round(p.v / p.r * 100) : null; return [i + 1, pn(p.player), { h: short(p.v), v: p.v }, { h: p.r ? short(p.r) : "—", v: p.r || 0 }, { h: pct == null ? "—" : `<span class="${pct >= 90 ? "good" : pct >= 70 ? "warn" : "bad"}">${pct} %</span>`, v: pct ?? -1 }]; })) : muted("Aucun dégât sur les Spawn of Vexhul.")));
+  return mechFilter("twinfangs", [
+    { id: "fails", label: "Kicks ratés", icon: "spell_shadow_corpseexplode", html: fails },
+    { id: "kicks", label: "Kicks par joueur", icon: "ability_kick", html: kicks },
+    { id: "balls", label: "Boules", icon: "spell_nature_acid_01", html: balls },
+    { id: "waves", label: "Vagues", icon: "spell_frost_summonwaterelemental", html: waves },
+    { id: "big", label: "Grand soak", icon: "ability_racial_cannibalize", html: big },
+    { id: "small", label: "Petit soak", icon: "spell_shadow_lifedrain", html: small },
+    { id: "spawn", label: "Dégâts sur les adds", icon: "inv_misc_head_dragon_green", html: spawn }]) + (tf.notes || []).map(n => muted(esc(n))).join("");
 }
