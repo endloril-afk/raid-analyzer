@@ -1,6 +1,509 @@
 /* Copie de rapports/index.json, chargée par index.html pour fonctionner sans serveur. */
 window.RAPPORTS_INDEX = [
  {
+  "code": "XKmyHBr32dkxJwYW",
+  "title": "The Venomous Abyss",
+  "guild": "Exaltés au Cimetière",
+  "server": "Garona",
+  "next_update": null,
+  "zone": "The Venomous Abyss",
+  "raid_date": 1796585613480,
+  "generated": 1796613400677,
+  "pulls": 32,
+  "note": 8.9,
+  "bosses": [
+   {
+    "name": "Nek'zali the Soulcoiler",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Entombed Sentinels",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Vashnik the Malignant",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "The Lost Explorers",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Sszorak",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "The Twin Fangs",
+    "key": "b0",
+    "difficulty": "Mythique",
+    "tried": true,
+    "kills": 0,
+    "best_pct": 30.7,
+    "pulls": 32,
+    "players": [
+     {
+      "name": "Crazzylock",
+      "class": "Warlock",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 7.9,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Tricksham",
+      "class": "Shaman",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 8.2,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Höjö",
+      "class": "Warrior",
+      "role": "dps",
+      "sub": "melee",
+      "note": 8.1,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Jivamelio",
+      "class": "Shaman",
+      "role": "dps",
+      "sub": "melee",
+      "note": 8.8,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Lücîøle",
+      "class": "Rogue",
+      "role": "dps",
+      "sub": "melee",
+      "note": 9.1,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Dyälise",
+      "class": "Monk",
+      "role": "healer",
+      "sub": null,
+      "note": 9.2,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Esryl",
+      "class": "Priest",
+      "role": "healer",
+      "sub": null,
+      "note": 9.3,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Eraaboundaa",
+      "class": "Evoker",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 9.1,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Géduval",
+      "class": "Warlock",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 9.2,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Díanne",
+      "class": "Priest",
+      "role": "healer",
+      "sub": null,
+      "note": 9.5,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Pattocarbo",
+      "class": "Druid",
+      "role": "tank",
+      "sub": null,
+      "note": 9.5,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Mahita",
+      "class": "Mage",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 9.1,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Seikatsuki",
+      "class": "Rogue",
+      "role": "dps",
+      "sub": "melee",
+      "note": 9,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Tyry",
+      "class": "Priest",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 9.7,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Fokrah",
+      "class": "Rogue",
+      "role": "dps",
+      "sub": "melee",
+      "note": 9.7,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Aelminster",
+      "class": "Mage",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 10,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Elementhex",
+      "class": "Shaman",
+      "role": "healer",
+      "sub": null,
+      "note": 10,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Dèàthstroke",
+      "class": "Hunter",
+      "role": "dps",
+      "sub": "ranged",
+      "note": 10,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Araë",
+      "class": "Warrior",
+      "role": "dps",
+      "sub": "melee",
+      "note": 10,
+      "pulls": 32,
+      "partial": true
+     },
+     {
+      "name": "Mortimar",
+      "class": "DeathKnight",
+      "role": "tank",
+      "sub": null,
+      "note": 10,
+      "pulls": 32,
+      "partial": true
+     }
+    ]
+   },
+   {
+    "name": "The Coiled Altar",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Ula'tek",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Nymrissa Wavecaller",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   },
+   {
+    "name": "Kith'ix",
+    "key": null,
+    "difficulty": null,
+    "tried": false,
+    "kills": 0,
+    "best_pct": null,
+    "pulls": 0,
+    "players": []
+   }
+  ],
+  "players": [
+   {
+    "name": "Crazzylock",
+    "class": "Warlock",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 7.9,
+    "pulls": 32,
+    "deaths": 1,
+    "partial": true
+   },
+   {
+    "name": "Tricksham",
+    "class": "Shaman",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 8.2,
+    "pulls": 32,
+    "deaths": 2,
+    "partial": true
+   },
+   {
+    "name": "Höjö",
+    "class": "Warrior",
+    "role": "dps",
+    "sub": "melee",
+    "note": 8.1,
+    "pulls": 32,
+    "deaths": 5,
+    "partial": true
+   },
+   {
+    "name": "Jivamelio",
+    "class": "Shaman",
+    "role": "dps",
+    "sub": "melee",
+    "note": 8.8,
+    "pulls": 32,
+    "deaths": 4,
+    "partial": true
+   },
+   {
+    "name": "Lücîøle",
+    "class": "Rogue",
+    "role": "dps",
+    "sub": "melee",
+    "note": 9.1,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Dyälise",
+    "class": "Monk",
+    "role": "healer",
+    "sub": null,
+    "note": 9.2,
+    "pulls": 32,
+    "deaths": 2,
+    "partial": true
+   },
+   {
+    "name": "Esryl",
+    "class": "Priest",
+    "role": "healer",
+    "sub": null,
+    "note": 9.3,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Eraaboundaa",
+    "class": "Evoker",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 9.1,
+    "pulls": 32,
+    "deaths": 3,
+    "partial": true
+   },
+   {
+    "name": "Géduval",
+    "class": "Warlock",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 9.2,
+    "pulls": 32,
+    "deaths": 2,
+    "partial": true
+   },
+   {
+    "name": "Díanne",
+    "class": "Priest",
+    "role": "healer",
+    "sub": null,
+    "note": 9.5,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Pattocarbo",
+    "class": "Druid",
+    "role": "tank",
+    "sub": null,
+    "note": 9.5,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Mahita",
+    "class": "Mage",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 9.1,
+    "pulls": 32,
+    "deaths": 4,
+    "partial": true
+   },
+   {
+    "name": "Seikatsuki",
+    "class": "Rogue",
+    "role": "dps",
+    "sub": "melee",
+    "note": 9,
+    "pulls": 32,
+    "deaths": 7,
+    "partial": true
+   },
+   {
+    "name": "Tyry",
+    "class": "Priest",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 9.7,
+    "pulls": 32,
+    "deaths": 5,
+    "partial": true
+   },
+   {
+    "name": "Fokrah",
+    "class": "Rogue",
+    "role": "dps",
+    "sub": "melee",
+    "note": 9.7,
+    "pulls": 32,
+    "deaths": 5,
+    "partial": true
+   },
+   {
+    "name": "Aelminster",
+    "class": "Mage",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 10,
+    "pulls": 32,
+    "deaths": 2,
+    "partial": true
+   },
+   {
+    "name": "Elementhex",
+    "class": "Shaman",
+    "role": "healer",
+    "sub": null,
+    "note": 10,
+    "pulls": 32,
+    "deaths": 1,
+    "partial": true
+   },
+   {
+    "name": "Dèàthstroke",
+    "class": "Hunter",
+    "role": "dps",
+    "sub": "ranged",
+    "note": 10,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Araë",
+    "class": "Warrior",
+    "role": "dps",
+    "sub": "melee",
+    "note": 10,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   },
+   {
+    "name": "Mortimar",
+    "class": "DeathKnight",
+    "role": "tank",
+    "sub": null,
+    "note": 10,
+    "pulls": 32,
+    "deaths": 0,
+    "partial": true
+   }
+  ],
+  "complete": true,
+  "partial": true,
+  "auto": false,
+  "extension_version": "0.40.94",
+  "file": "rapports/Raid_2026-12-06_The_Venomous_Abyss_XKmyHBr32dkxJwYW.html",
+  "json": "rapports/Raid_2026-12-06_The_Venomous_Abyss_XKmyHBr32dkxJwYW.json"
+ },
+ {
   "code": "vPjXD6bnKYcqdTQL",
   "title": "The Venomous Abyss",
   "guild": "Exaltés au Cimetière",
